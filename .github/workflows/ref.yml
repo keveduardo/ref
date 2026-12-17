@@ -113,14 +113,14 @@ jobs:
       ${{ !cancelled() && needs.kit.result == 'success' && (
           github.event_name == 'push' ||
           (github.event_name == 'workflow_dispatch' && !inputs.upload && !inputs.render && !inputs.expiry_check)) }}
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 20  # GitHub's default is 6 hours; a hung Mac build would cost $22
     steps:
       - uses: actions/checkout@v4
 
       - name: Newest Xcode on the runner
         run: |
-          xc=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          xc=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|candidate' | sort -V | tail -1)
           sudo xcode-select -s "$xc"
           xcodebuild -version
           xcodebuild -showsdks | grep -i -E 'watch|ios'
@@ -197,14 +197,14 @@ jobs:
       ${{ !cancelled() && needs.kit.result == 'success' && (
           (github.event_name == 'workflow_dispatch' && inputs.upload) ||
           needs.due.outputs.due == 'true') }}
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 20  # GitHub's default is 6 hours; a hung Mac build would cost $22
     steps:
       - uses: actions/checkout@v4
 
       - name: Newest Xcode on the runner
         run: |
-          xc=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          xc=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|candidate' | sort -V | tail -1)
           sudo xcode-select -s "$xc"
           xcodebuild -version
 
@@ -308,14 +308,14 @@ jobs:
     # embedded copy: install the iPhone build's Ref.app on the phone simulator
     # and take the watch app from inside it at Ref.app/Watch/.
     if: github.event_name == 'workflow_dispatch' && inputs.render
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 20  # GitHub's default is 6 hours; a hung Mac build would cost $22
     steps:
       - uses: actions/checkout@v4
 
       - name: Newest Xcode on the runner
         run: |
-          xc=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          xc=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|candidate' | sort -V | tail -1)
           sudo xcode-select -s "$xc"
           xcodebuild -version
 
