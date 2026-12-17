@@ -120,7 +120,7 @@ jobs:
 
       - name: Newest Xcode on the runner
         run: |
-          xc=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|candidate' | sort -V | tail -1)
+          xc=$(for x in /Applications/Xcode_*.app; do readlink -f "$x"; done | sort -u | grep -viE 'beta|candidate' | sort -V | tail -1)  # links resolved: Xcode_27.3.app can be the RC
           sudo xcode-select -s "$xc"
           xcodebuild -version
           xcodebuild -showsdks | grep -i -E 'watch|ios'
@@ -204,7 +204,7 @@ jobs:
 
       - name: Newest Xcode on the runner
         run: |
-          xc=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|candidate' | sort -V | tail -1)
+          xc=$(for x in /Applications/Xcode_*.app; do readlink -f "$x"; done | sort -u | grep -viE 'beta|candidate' | sort -V | tail -1)  # links resolved: Xcode_27.3.app can be the RC
           sudo xcode-select -s "$xc"
           xcodebuild -version
 
@@ -315,7 +315,7 @@ jobs:
 
       - name: Newest Xcode on the runner
         run: |
-          xc=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|candidate' | sort -V | tail -1)
+          xc=$(for x in /Applications/Xcode_*.app; do readlink -f "$x"; done | sort -u | grep -viE 'beta|candidate' | sort -V | tail -1)  # links resolved: Xcode_27.3.app can be the RC
           sudo xcode-select -s "$xc"
           xcodebuild -version
 
