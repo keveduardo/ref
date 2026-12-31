@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "predeploy": "bash ../../_shared-assets/predeploy-guard.sh",
-    "deploy": "bash ../../_shared-assets/wrangler-deploy.sh",
+    "deploy": "npm test && bash ../../_shared-assets/wrangler-deploy.sh",
     "test": "node --test \"test/**/*.test.mjs\"",
     "migrate:local": "wrangler d1 migrations apply reftime --local",
     "migrate:remote": "wrangler d1 migrations apply reftime --remote"
